@@ -3,15 +3,29 @@ package ua.library.model;
 import ua.library.util.LibraryUtils;
 
 import java.util.Objects;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import ua.library.validation.ValidBookPublication;
 
-public record Book(String isbn, String title, Author author, Genre genre, int publishedYear)
+@ValidBookPublication
+public record Book(
+        @NotBlank(message = "ISBN не може бути порожнім")
+        @Pattern(regexp = "[0-9X-]{10,17}", message = "ISBN має містити від 10 до 17 допустимих символів")
+        String isbn,
+        @NotBlank(message = "Назва книги не може бути порожньою")
+        @Size(min = 2, max = 150, message = "Назва книги має містити від 2 до 150 символів")
+        String title,
+        @NotNull(message = "Автор не може бути null")
+        Author author,
+        @NotNull(message = "Жанр не може бути null")
+        Genre genre,
+        @Min(value = 1800, message = "Рік публікації має бути не менше 1800")
+        int publishedYear)
         implements Comparable<Book> {
     public Book {
-        isbn = LibraryUtils.processIsbn(isbn);
-        title = LibraryUtils.processString(title, "Book title");
-        LibraryUtils.requireNotNull(author, "Author");
-        LibraryUtils.requireNotNull(genre, "Genre");
-        LibraryUtils.validatePublishYear(publishedYear, author.getBirthYear());
     }
 
     @Override

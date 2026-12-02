@@ -2,13 +2,18 @@ package ua.library.model;
 
 import ua.common.BaseEntity;
 import ua.library.util.LibraryUtils;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Author extends BaseEntity {
     private final String authorCode;
     private final String name;
     private final int birthYear;
 
-   private Author(String authorCode, String name, int birthYear) {
+   @JsonCreator
+   private Author(@JsonProperty("authorCode") String authorCode,
+                  @JsonProperty("name") String name,
+                  @JsonProperty("birthYear") int birthYear) {
     super();
     this.authorCode = LibraryUtils.processString(authorCode, "Author code");
     this.name = LibraryUtils.processString(name, "Author name");

@@ -11,17 +11,30 @@ import ua.library.model.Reader;
 import ua.library.repository.BookRepository;
 import ua.library.repository.ReaderRepository;
 import ua.library.repository.SortOrder;
+import ua.library.config.AppProperties;
+import ua.library.loader.DataLoader;
+import ua.library.loader.LoadResult;
+import ua.library.loader.RejectedRecord;
+import ua.library.storage.FileStorage;
 
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.TreeSet;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
 
 public class Main {
     private static final Logger log = LoggerFactory.getLogger(Main.class);
 
     public static void main(String[] args) {
-        log.info("--- Starting Lab 5 demonstration ---");
+        log.info("--- Starting Lab 6 demonstration ---");
+        try {
+            demonstrateFileStorage();
+        } catch (Exception exception) {
+            log.error("Lab 6 file demonstration failed", exception);
+            System.out.println("Помилка демонстрації файлів: " + exception.getMessage());
+        }
 
         Author shevchenko = Author.of("AUTH-001", "Taras Shevchenko", 1814);
         Author franko = Author.of("AUTH-002", "Ivan Franko", 1856);
@@ -60,7 +73,41 @@ public class Main {
         demonstrateConsumedStream(books);
 
         log.info("Created {} loan demonstrations", loans.size());
-        log.info("--- Lab 5 demonstration finished ---");
+        log.info("--- Lab 6 demonstration finished ---");
+    }
+
+    private static void demonstrateFileStorage() throws Exception {
+        AppProperties properties = new AppProperties();
+        Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
+
+        ReaderRepository readers = new ReaderRepository();
+        DataLoader<Reader> readerLoader = new DataLoader<>(new FileStorage<>(Reader.class), readers, validator);
+        LoadResult readerResult = readerLoader.load(java.nio.file.Path.of(properties.required("readers.data.path")));
+        printResult("читачів", readerResult);
+
+        BookRepository books = new BookRepository();
+        DataLoader<Book> bookLoader = new DataLoader<>(new FileStorage<>(Book.class), books, validator);
+        LoadResult bookResult = bookLoader.load(java.nio.file.Path.of(properties.required("books.data.path")));
+        printResult("книг", bookResult);
+
+        LoadResult brokenResult = readerLoader.load(java.nio.file.Path.of(properties.required("broken.data.path")));
+        printResult("записів із пошкодженого файла", brokenResult);
+
+        List<Reader> loadedReaders = readers.findAll();
+        java.nio.file.Path savedFile = java.nio.file.Path.of(properties.required("saved.readers.path"));
+        FileStorage<Reader> readerStorage = new FileStorage<>(Reader.class);
+        readerStorage.save(savedFile, loadedReaders);
+        List<Reader> reloadedReaders = readerStorage.load(savedFile);
+        System.out.println("Повторно завантажений файл збігається: " + loadedReaders.equals(reloadedReaders));
+        log.info("Saved and reloaded {} readers", reloadedReaders.size());
+    }
+
+    private static void printResult(String name, LoadResult result) {
+        System.out.println("Завантаження " + name + ": прочитано " + result.read()
+                + ", додано " + result.added() + ", відкинуто " + result.rejected().size());
+        for (RejectedRecord rejected : result.rejected()) {
+            System.out.println("Відкинуто запис " + rejected.recordNumber() + ": " + rejected.violations());
+        }
     }
 
     private static void demonstrateSorting(BookRepository books, ReaderRepository readers) {
