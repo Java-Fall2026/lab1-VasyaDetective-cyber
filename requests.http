@@ -1,0 +1,147 @@
+GET http://localhost:8080/api/books
+
+###
+
+GET http://localhost:8080/api/books/978-966-123-456-7
+
+###
+
+GET http://localhost:8080/api/books/978-000-000-000-0
+
+###
+
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"isbn":"978-000-000-009-9","title":"Кобзар (тест)","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1840}
+
+###
+
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"isbn":"978-966-123-456-7","title":"Kobzar","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1840}
+
+###
+
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"isbn":"bad","title":"","author":{"authorCode":"AUTH-001","name":"","birthYear":2100},"genre":"FICTION","publishedYear":1700}
+
+###
+
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"isbn":
+
+###
+
+POST http://localhost:8080/api/books
+Content-Type: text/plain
+
+{"isbn":"978-000-000-009-8"}
+
+###
+
+PUT http://localhost:8080/api/books/978-966-123-456-7
+Content-Type: application/json
+
+{"isbn":"978-966-123-456-7","title":"Kobzar (оновлено)","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1840}
+
+###
+
+PUT http://localhost:8080/api/books/978-000-000-000-0
+Content-Type: application/json
+
+{"isbn":"978-000-000-000-0","title":"Missing","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1840}
+
+###
+
+PUT http://localhost:8080/api/books/978-966-123-456-7
+Content-Type: application/json
+
+{"isbn":"978-966-222-333-4","title":"Other","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1883}
+
+###
+
+DELETE http://localhost:8080/api/books/978-000-000-009-9
+
+###
+
+DELETE http://localhost:8080/api/books/978-000-000-009-9
+
+###
+
+DELETE http://localhost:8080/api/books
+
+###
+
+POST http://localhost:8080/api/books/978-966-123-456-7
+
+###
+
+GET http://localhost:8080/api/books/978-966-123-456-7/extra
+
+###
+
+GET http://localhost:8080/api/unknown
+
+###
+
+GET http://localhost:8080/api/books?sort=isbn&order=ASC
+
+###
+
+GET http://localhost:8080/api/books?sort=isbn&order=DESC
+
+###
+
+GET http://localhost:8080/api/books?sort=price
+
+###
+
+GET http://localhost:8080/api/books?order=SIDEWAYS
+
+###
+
+GET http://localhost:8080/api/books?limit=-5
+
+###
+
+GET http://localhost:8080/api/books?limit=abc
+
+###
+
+GET http://localhost:8080/api/books?title=s&sort=year&order=DESC&limit=5
+
+###
+
+GET http://localhost:8080/api/books?minYear=1850&maxYear=1950
+
+###
+
+GET http://localhost:8080/api/books?sort=isbn&limit=3&offset=2
+
+###
+
+GET http://localhost:8080/api/books/stats
+
+###
+
+GET http://localhost:8080/api/readers?name=Ivan&sort=birthDate&order=DESC
+
+###
+
+POST http://localhost:8080/api/readers
+Content-Type: application/json
+
+{"readerTicketNumber":"TKT-100","fullName":"Olena Koval","birthDate":"1998-08-20"}
+
+###
+
+POST http://localhost:8080/api/readers
+Content-Type: application/json
+
+{"readerTicketNumber":"bad","fullName":"","birthDate":"2099-01-01"}

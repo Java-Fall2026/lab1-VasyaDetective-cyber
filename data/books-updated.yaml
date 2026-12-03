@@ -1,0 +1,118 @@
+---
+- isbn: "978-966-123-456-7"
+  title: "Kobzar"
+  author:
+    authorCode: "AUTH-001"
+    name: "Taras Shevchenko"
+    birthYear: 1814
+    createdAt: "2026-12-03T22:43:03.510169"
+  genre: "FICTION"
+  publishedYear: 1840
+- isbn: "978-966-222-333-4"
+  title: "Zahar Berkut"
+  author:
+    authorCode: "AUTH-002"
+    name: "Ivan Franko"
+    birthYear: 1856
+    createdAt: "2026-12-03T22:43:03.511628"
+  genre: "FICTION"
+  publishedYear: 1883
+- isbn: "978-966-555-666-7"
+  title: "Forest Song"
+  author:
+    authorCode: "AUTH-003"
+    name: "Lesya Ukrainka"
+    birthYear: 1871
+    createdAt: "2026-12-03T22:43:03.512058"
+  genre: "FICTION"
+  publishedYear: 1911
+- isbn: "978-966-777-888-9"
+  title: "Selected Poems"
+  author:
+    authorCode: "AUTH-001"
+    name: "Taras Shevchenko"
+    birthYear: 1814
+    createdAt: "2026-12-03T22:43:03.512434"
+  genre: "BIOGRAPHY"
+  publishedYear: 1841
+- isbn: "978-000-000-000-1"
+  title: "Science Today"
+  author:
+    authorCode: "AUTH-004"
+    name: "Mykola Hohol"
+    birthYear: 1809
+    createdAt: "2026-12-03T22:43:03.51276"
+  genre: "SCIENCE"
+  publishedYear: 1835
+- isbn: "978-000-000-000-2"
+  title: "History of Kyiv"
+  author:
+    authorCode: "AUTH-005"
+    name: "Olena Historian"
+    birthYear: 1900
+    createdAt: "2026-12-03T22:43:03.513035"
+  genre: "HISTORY"
+  publishedYear: 1950
+- isbn: "978-000-000-000-3"
+  title: "Modern Fiction"
+  author:
+    authorCode: "AUTH-006"
+    name: "Petro Writer"
+    birthYear: 1920
+    createdAt: "2026-12-03T22:43:03.513425"
+  genre: "FICTION"
+  publishedYear: 2000
+- isbn: "978-000-000-000-4"
+  title: "Poetry Collection"
+  author:
+    authorCode: "AUTH-007"
+    name: "Svitlana Poet"
+    birthYear: 1930
+    createdAt: "2026-12-03T22:43:03.513685"
+  genre: "BIOGRAPHY"
+  publishedYear: 1980
+- isbn: "978-000-000-000-5"
+  title: "Space Research"
+  author:
+    authorCode: "AUTH-008"
+    name: "Yurii Scientist"
+    birthYear: 1940
+    createdAt: "2026-12-03T22:43:03.514007"
+  genre: "SCIENCE"
+  publishedYear: 2010
+- isbn: "978-000-000-000-6"
+  title: "Ancient Stories"
+  author:
+    authorCode: "AUTH-009"
+    name: "Oleh Historian"
+    birthYear: 1910
+    createdAt: "2026-12-03T22:43:03.51426"
+  genre: "HISTORY"
+  publishedYear: 1970
+- isbn: "978-000-000-000-7"
+  title: "City Lights"
+  author:
+    authorCode: "AUTH-010"
+    name: "Halyna Writer"
+    birthYear: 1950
+    createdAt: "2026-12-03T22:43:03.514512"
+  genre: "FICTION"
+  publishedYear: 2015
+- isbn: "978-000-000-000-8"
+  title: "Ukrainian Nature"
+  author:
+    authorCode: "AUTH-011"
+    name: "Roman Researcher"
+    birthYear: 1960
+    createdAt: "2026-12-03T22:43:03.514766"
+  genre: "SCIENCE"
+  publishedYear: 2020
+- isbn: "978-000-000-000-9"
+  title: "Old Traditions"
+  author:
+    authorCode: "AUTH-012"
+    name: "Nina Scholar"
+    birthYear: 1890
+    createdAt: "2026-12-03T22:43:03.515086"
+  genre: "HISTORY"
+  publishedYear: 1930

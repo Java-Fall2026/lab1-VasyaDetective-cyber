@@ -83,3 +83,8 @@
   author: {authorCode: "AUTH-015", name: "Valid Author", birthYear: 1900}
   genre: FICTION
   publishedYear: 2000
+- isbn: "978-000-000-001-2"
+  title: "Book With Invalid Author"
+  author: {authorCode: "AUTH-016", name: "", birthYear: 1000}
+  genre: FICTION
+  publishedYear: 2000
