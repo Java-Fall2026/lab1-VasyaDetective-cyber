@@ -291,4 +291,19 @@ class ApiServerExtraTest {
         }
         return result;
     }
+        @Test
+    @DisplayName("Filtered list keeps the requested sort order")
+    void filteredListKeepsSortOrder() throws Exception {
+        books.add(book(ISBN_1, "Kobzar", 1840));
+        books.add(book(ISBN_2, "Zahar Berkut", 1883));
+        books.add(book("978-966-555-666-7", "Forest Song", 1911));
+        assertEquals(List.of("978-966-555-666-7", ISBN_2, ISBN_1),
+                isbns(get("/api/books?minYear=1800&sort=isbn&order=DESC").body()));
+    }
+
+    @Test
+    @DisplayName("POST to the stats endpoint returns 405")
+    void postToStatsReturns405() throws Exception {
+        assertEquals(405, post("/api/books/stats", "{}").statusCode());
+    }
 }

@@ -8,9 +8,11 @@ import ua.library.repository.ReaderRepository;
 
 import java.io.IOException;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class ReaderServlet extends HttpServlet {
     private static final Set<String> PARAMS =
@@ -59,25 +61,31 @@ public class ReaderServlet extends HttpServlet {
         Map<String, String> params = QueryParams.parse(request, PARAMS);
         ListQuery query = ListQuery.from(params, SORT_KEYS.keySet());
         Comparator<Reader> comparator = query.comparator(SORT_KEYS, readers::identityOf);
+        List<Reader> sorted = readers.findAllSorted(comparator);
 
         String name = params.get("name");
         int[] range = QueryParams.yearRange(params);
-        List<Reader> result;
-        if (name == null && range == null) {
-            result = readers.findAllSorted(comparator);
-        } else {
-            List<Reader> matched = name != null
-                    ? readers.findByName(name)
-                    : readers.findByBirthYearBetween(range[0], range[1]);
-            if (name != null && range != null) {
-                matched = matched.stream()
-                        .filter(reader -> reader.birthDate().getYear() >= range[0]
-                                && reader.birthDate().getYear() <= range[1])
-                        .toList();
+        if (name != null || range != null) {
+            Set<String> allowed = null;
+            if (name != null) {
+                allowed = ticketsOf(readers.findByName(name));
             }
-            result = matched.stream().sorted(comparator).toList();
+            if (range != null) {
+                Set<String> byYear = ticketsOf(readers.findByBirthYearBetween(range[0], range[1]));
+                if (allowed == null) {
+                    allowed = byYear;
+                } else {
+                    allowed.retainAll(byYear);
+                }
+            }
+            Set<String> keep = allowed;
+            sorted = sorted.stream().filter(reader -> keep.contains(reader.readerTicketNumber())).toList();
         }
-        json.write(response, 200, query.page(result));
+        json.write(response, 200, query.page(sorted));
+    }
+
+    private static Set<String> ticketsOf(List<Reader> items) {
+        return items.stream().map(Reader::readerTicketNumber).collect(Collectors.toCollection(HashSet::new));
     }
 
     private void getItem(String ticket, HttpServletResponse response) throws IOException {

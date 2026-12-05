@@ -9,7 +9,8 @@
 | POST | `/api/books` | — | 201, об'єкт і `Location` | 400, 409, 415 |
 | PUT | `/api/books/{isbn}` | — | 200, об'єкт | 400, 404, 415 |
 | DELETE | `/api/books/{isbn}` | — | 204 | 404 |
-| GET | `/api/books/stats` | — | 200, об'єкт | 405 |
+| GET | `/api/books/stats` | — | 200, об'єкт | — |
+| POST, PUT, DELETE | `/api/books/stats` | — | — | 405 |
 | GET | `/api/readers` | `name`, `minYear`, `maxYear`, `sort`, `order`, `limit`, `offset` | 200, масив | 400 |
 | GET | `/api/readers/{ticket}` | — | 200, об'єкт | 404 |
 | POST | `/api/readers` | — | 201, об'єкт і `Location` | 400, 409, 415 |

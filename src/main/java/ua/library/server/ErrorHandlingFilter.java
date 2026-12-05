@@ -29,12 +29,12 @@ public class ErrorHandlingFilter implements Filter {
             throws IOException, ServletException {
         try {
             chain.doFilter(request, response);
-        } catch (Exception exception) {
+        } catch (Throwable throwable) {
             HttpServletRequest httpRequest = (HttpServletRequest) request;
             HttpServletResponse httpResponse = (HttpServletResponse) response;
-            ApiError error = toApiError(unwrap(exception), httpRequest);
+            ApiError error = toApiError(unwrap(throwable), httpRequest);
             if (httpResponse.isCommitted()) {
-                log.error("Response already committed for {} {}", httpRequest.getMethod(), error.path(), exception);
+                log.error("Response already committed for {} {}", httpRequest.getMethod(), error.path(), throwable);
                 return;
             }
             httpResponse.resetBuffer();

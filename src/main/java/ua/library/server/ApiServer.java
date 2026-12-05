@@ -3,6 +3,7 @@ package ua.library.server;
 import jakarta.servlet.DispatcherType;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
 import org.eclipse.jetty.ee10.servlet.FilterHolder;
 import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
 import org.eclipse.jetty.ee10.servlet.ServletHolder;
@@ -17,6 +18,7 @@ import java.util.Objects;
 
 public class ApiServer {
     private final int requestedPort;
+    private final ValidatorFactory validatorFactory;
     private final BookServlet bookServlet;
     private final ReaderServlet readerServlet;
     private final FallbackServlet fallbackServlet;
@@ -33,7 +35,8 @@ public class ApiServer {
         Objects.requireNonNull(readers, "Reader repository must not be null");
         this.requestedPort = port;
 
-        Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
+        this.validatorFactory = Validation.buildDefaultValidatorFactory();
+        Validator validator = validatorFactory.getValidator();
         JsonSupport json = new JsonSupport(ObjectMapperFactory.json(), validator);
         this.bookServlet = new BookServlet(books, json);
         this.readerServlet = new ReaderServlet(readers, json);
@@ -66,9 +69,13 @@ public class ApiServer {
     }
 
     public synchronized void stop() throws Exception {
-        if (server != null) {
-            server.stop();
-            server = null;
+        try {
+            if (server != null) {
+                server.stop();
+                server = null;
+            }
+        } finally {
+            validatorFactory.close();
         }
     }
 

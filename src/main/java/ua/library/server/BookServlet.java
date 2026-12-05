@@ -8,9 +8,11 @@ import ua.library.repository.BookRepository;
 
 import java.io.IOException;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class BookServlet extends HttpServlet {
     private static final Set<String> PARAMS =
@@ -69,24 +71,31 @@ public class BookServlet extends HttpServlet {
         Map<String, String> params = QueryParams.parse(request, PARAMS);
         ListQuery query = ListQuery.from(params, SORT_KEYS.keySet());
         Comparator<Book> comparator = query.comparator(SORT_KEYS, books::identityOf);
+        List<Book> sorted = books.findAllSorted(comparator);
 
         String title = params.get("title");
         int[] range = QueryParams.yearRange(params);
-        List<Book> result;
-        if (title == null && range == null) {
-            result = books.findAllSorted(comparator);
-        } else {
-            List<Book> matched = title != null
-                    ? books.findByTitle(title)
-                    : books.findByPublishedYearBetween(range[0], range[1]);
-            if (title != null && range != null) {
-                matched = matched.stream()
-                        .filter(book -> book.publishedYear() >= range[0] && book.publishedYear() <= range[1])
-                        .toList();
+        if (title != null || range != null) {
+            Set<String> allowed = null;
+            if (title != null) {
+                allowed = isbnsOf(books.findByTitle(title));
             }
-            result = matched.stream().sorted(comparator).toList();
+            if (range != null) {
+                Set<String> byYear = isbnsOf(books.findByPublishedYearBetween(range[0], range[1]));
+                if (allowed == null) {
+                    allowed = byYear;
+                } else {
+                    allowed.retainAll(byYear);
+                }
+            }
+            Set<String> keep = allowed;
+            sorted = sorted.stream().filter(book -> keep.contains(book.isbn())).toList();
         }
-        json.write(response, 200, query.page(result));
+        json.write(response, 200, query.page(sorted));
+    }
+
+    private static Set<String> isbnsOf(List<Book> items) {
+        return items.stream().map(Book::isbn).collect(Collectors.toCollection(HashSet::new));
     }
 
     private void getItem(String isbn, HttpServletResponse response) throws IOException {
