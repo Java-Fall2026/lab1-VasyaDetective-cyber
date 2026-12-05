@@ -1,14 +1,14 @@
 package ua.library.model;
 
-import ua.library.util.LibraryUtils;
-
-import java.util.Objects;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import ua.library.validation.ValidBookPublication;
+
+import java.util.Objects;
 
 @ValidBookPublication
 public record Book(
@@ -18,6 +18,7 @@ public record Book(
         @NotBlank(message = "Назва книги не може бути порожньою")
         @Size(min = 2, max = 150, message = "Назва книги має містити від 2 до 150 символів")
         String title,
+        @Valid
         @NotNull(message = "Автор не може бути null")
         Author author,
         @NotNull(message = "Жанр не може бути null")
@@ -25,6 +26,7 @@ public record Book(
         @Min(value = 1800, message = "Рік публікації має бути не менше 1800")
         int publishedYear)
         implements Comparable<Book> {
+
     public Book {
     }
 
@@ -42,5 +44,4 @@ public record Book(
     public int hashCode() {
         return Objects.hash(isbn);
     }
-    
 }

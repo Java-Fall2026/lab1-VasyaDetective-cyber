@@ -1,5 +1,7 @@
 package ua.library;
 
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -33,15 +35,16 @@ class LibraryTest {
     }
 
     @Test
-    @DisplayName("Should throw IllegalArgumentException when Author name is blank")
-    void testInvalidObjectCreationThrowsException() {
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> {
-            Author.of("AUTH-001", "", 1990);
-        });
-        assertTrue(e.getMessage().contains("must not be blank"));
+    @DisplayName("Should report a violation for a blank Author name instead of throwing")
+    void testBlankAuthorNameIsReportedByValidator() {
+        Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
+        Author author = Author.of("AUTH-001", "", 1990);
+        var violations = validator.validate(author);
+        assertEquals(1, violations.size());
+        assertEquals("name", violations.iterator().next().getPropertyPath().toString());
     }
 
- @Test
+    @Test
     @DisplayName("Should accurately calculate loan duration in days")
     void testLoanDaysCalculation() {
         Author author = Author.of("AUTH-001", "Ivan", 1990);

@@ -1,0 +1,122 @@
+### 1. GET список книг (200)
+GET http://localhost:8080/api/books
+
+### 2. GET книга за ISBN (200)
+GET http://localhost:8080/api/books/978-966-123-456-7
+
+### 3. GET неіснуючої книги (404)
+GET http://localhost:8080/api/books/978-000-000-000-0
+
+### 4. POST нова книга (201, Location)
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"isbn":"978-000-000-009-9","title":"Кобзар (тест)","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1840}
+
+### 5. POST дубль ISBN (409)
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"isbn":"978-966-123-456-7","title":"Kobzar","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1840}
+
+### 6. POST невалідна книга (400, violations)
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"isbn":"bad","title":"","author":{"authorCode":"AUTH-001","name":"","birthYear":2100},"genre":"FICTION","publishedYear":1700}
+
+### 7. POST битий JSON (400)
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{"isbn":
+
+### 8. POST з text/plain (415)
+POST http://localhost:8080/api/books
+Content-Type: text/plain
+
+{"isbn":"978-000-000-009-8"}
+
+### 9. PUT наявна книга (200)
+PUT http://localhost:8080/api/books/978-966-123-456-7
+Content-Type: application/json
+
+{"isbn":"978-966-123-456-7","title":"Kobzar (оновлено)","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1840}
+
+### 10. PUT неіснуюча книга (404)
+PUT http://localhost:8080/api/books/978-000-000-000-0
+Content-Type: application/json
+
+{"isbn":"978-000-000-000-0","title":"Missing","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1840}
+
+### 11. PUT ISBN не збігається зі шляхом (400)
+PUT http://localhost:8080/api/books/978-966-123-456-7
+Content-Type: application/json
+
+{"isbn":"978-966-222-333-4","title":"Other","author":{"authorCode":"AUTH-001","name":"Taras Shevchenko","birthYear":1814},"genre":"FICTION","publishedYear":1883}
+
+### 12. DELETE книга (204)
+DELETE http://localhost:8080/api/books/978-000-000-009-9
+
+### 13. DELETE вже видаленої книги (404)
+DELETE http://localhost:8080/api/books/978-000-000-009-9
+
+### 14. DELETE колекції (405)
+DELETE http://localhost:8080/api/books
+
+### 15. POST на шлях з ISBN (405)
+POST http://localhost:8080/api/books/978-966-123-456-7
+
+### 16. Зайвий сегмент шляху (404)
+GET http://localhost:8080/api/books/978-966-123-456-7/extra
+
+### 17. Невідомий шлях (404)
+GET http://localhost:8080/api/unknown
+
+### 18. Сортування ISBN ASC
+GET http://localhost:8080/api/books?sort=isbn&order=ASC
+
+### 19. Сортування ISBN DESC
+GET http://localhost:8080/api/books?sort=isbn&order=DESC
+
+### 20. Невідомий sort (400)
+GET http://localhost:8080/api/books?sort=price
+
+### 21. Невалідний order (400)
+GET http://localhost:8080/api/books?order=SIDEWAYS
+
+### 22. Від'ємний limit (400)
+GET http://localhost:8080/api/books?limit=-5
+
+### 23. Нечисловий limit (400)
+GET http://localhost:8080/api/books?limit=abc
+
+### 24. Фільтр за назвою з сортуванням, порядком і лімітом
+GET http://localhost:8080/api/books?title=s&sort=year&order=DESC&limit=5
+
+### 25. Фільтр за роком видання
+GET http://localhost:8080/api/books?minYear=1850&maxYear=1950
+
+### 26. Пагінація
+GET http://localhost:8080/api/books?sort=isbn&limit=3&offset=2
+
+### 27. Агрегація за жанрами
+GET http://localhost:8080/api/books/stats
+
+### 28. POST на /stats (405)
+POST http://localhost:8080/api/books/stats
+
+### 29. Читачі з фільтром за іменем і сортуванням
+GET http://localhost:8080/api/readers?name=Ivan&sort=birthDate&order=DESC
+
+### 30. Створити читача (201)
+POST http://localhost:8080/api/readers
+Content-Type: application/json
+
+{"readerTicketNumber":"TKT-100","fullName":"Olena Koval","birthDate":"1998-08-20"}
+
+### 31. Невалідний читач (400)
+POST http://localhost:8080/api/readers
+Content-Type: application/json
+
+{"readerTicketNumber":"bad","fullName":"","birthDate":"2099-01-01"}
